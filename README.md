@@ -53,6 +53,7 @@ Folder ini berisi shortcut klik kanan Windows Explorer untuk menjalankan develop
 3. **Kompatibilitas Luas & Eksekusi Server Instan (Zero-Friction):**
    - Mendukung **semua versi Laravel** yang memiliki file `artisan` (mulai dari Laravel 4.x, 5.x, 6, 7, 8, 9, 10, 11, 12, hingga versi masa depan).
    - Menjalankan `php artisan serve` standar secara otomatis tanpa friksi dan tanpa perlu mengetik manual di terminal.
+   - **Deteksi Port Otomatis:** Memulai dari port `8000`, dan secara otomatis bergeser ke port kosong berikutnya (`8001`, `8002`, dst.) jika ada project Laravel lain yang sudah berjalan.
 
 ---
 

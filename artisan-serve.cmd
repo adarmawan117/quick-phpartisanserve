@@ -63,13 +63,27 @@ if not exist ".env" (
     echo.
 )
 
-:: 4. Jalankan development server Laravel
+:: 4. Cari port yang tersedia mulai dari 8000
+set "PORT=8000"
+:find_port
+netstat -an | findstr /R /C:"^ *TCP *127\.0\.0\.1:!PORT! " /C:"^ *TCP *0\.0\.0\.0:!PORT! " /C:"^ *TCP *\[::\]:!PORT! " /C:"^ *TCP *\[::1\]:!PORT! " >nul 2>&1
+if %errorlevel% equ 0 (
+    set /a PORT+=1
+    if !PORT! leq 8999 goto :find_port
+)
+
+:: 5. Jalankan development server Laravel
+title Artisan Serve [http://127.0.0.1:!PORT!] - Laravel Launcher
 echo  Menjalankan Laravel Development Server...
+if not "!PORT!"=="8000" (
+    echo  [INFO] Port 8000 sedang digunakan. Beralih otomatis ke port !PORT!.
+)
 echo  --------------------------------------------------------------
-echo  Perintah : php artisan serve
+echo  Perintah : php artisan serve --port=!PORT!
+echo  URL      : http://127.0.0.1:!PORT!
 echo  --------------------------------------------------------------
 echo.
-call php artisan serve
+call php artisan serve --port=!PORT!
 
 if %errorlevel% neq 0 (
     echo.
